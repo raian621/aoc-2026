@@ -59,4 +59,4 @@ def part2(instructions: list[int]):
   part1(new_instructions)
 
 
-run_solution(lambda: read_input(), {"1": part1, "2": part2})
+run_solution(read_input, {"1": part1, "2": part2})
