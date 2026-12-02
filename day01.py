@@ -1,19 +1,31 @@
 from collections import Counter
+from collections.abc import Callable
 from functools import reduce
 from sys import stdin
+from typing import Any
+
+from utils import run_solution
 
 
 def read_input() -> list[int]:
   return [int(line) for line in stdin]
 
 
-sorted_by_freq = [
-  i for i, _ in sorted(Counter(read_input()).items(), key=lambda x: x[1])
-]
-prod = lambda arr: reduce(lambda acc, x: acc * x, arr, 1)
+def sort_by_freq(arr: list[int], key: Callable[[Any], Any]) -> list[int]:
+  return [i for i, _ in sorted(Counter(arr).items(), key=key)]
 
-print("Part 1:")
-print(prod(sorted_by_freq[-3:]))
 
-print("Part 2:")
-print(prod(sorted_by_freq[:3]))
+def part1(arr: list[int], key: Callable[[Any], Any]):
+  print(reduce(lambda acc, x: acc * x, sort_by_freq(arr, key)[-3:], 1))
+
+
+run_solution(
+  read_input,
+  {
+    # Part 1 asks for the 3 most frequent, part 2 asks for the 3 least frequent,
+    # so we can just reverse the order of the frequency sort to get the answer
+    # for part 2
+    "1": lambda data: part1(data, key=lambda x: x[1]),
+    "2": lambda data: part1(data, key=lambda x: -x[1]),
+  },
+)

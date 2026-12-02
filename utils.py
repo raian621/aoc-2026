@@ -10,6 +10,7 @@ def run_solution(
   if part in ("1", "2"):
     parts[part](read_input_fn())
   else:
+    data = read_input_fn()
     for part in ("1", "2"):
       print(f"Part {part}:")
-      parts[part](read_input_fn())
+      parts[part](data)
