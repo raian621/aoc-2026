@@ -2,20 +2,21 @@ from collections import Counter
 from collections.abc import Callable
 from functools import reduce
 from sys import stdin
-from typing import Any
 
 from .utils import run_solution
+
+type PairSortKeyFn = Callable[[tuple[int, int]], int]
 
 
 def read_input() -> list[int]:
   return [int(line) for line in stdin]
 
 
-def sort_by_freq(arr: list[int], key: Callable[[Any], Any]) -> list[int]:
+def sort_by_freq(arr: list[int], key: PairSortKeyFn) -> list[int]:
   return [i for i, _ in sorted(Counter(arr).items(), key=key)]
 
 
-def part1(arr: list[int], key: Callable[[Any], Any]):
+def part1(arr: list[int], key: PairSortKeyFn):
   print(reduce(lambda acc, x: acc * x, sort_by_freq(arr, key)[-3:], 1))
 
 
