@@ -4,7 +4,7 @@ from functools import reduce
 from sys import stdin
 from typing import Any
 
-from utils import run_solution
+from .utils import run_solution
 
 
 def read_input() -> list[int]:
