@@ -3,7 +3,7 @@ from collections.abc import Callable
 from functools import reduce
 from sys import stdin
 
-from .utils import run_solution
+from utils import run_solution
 
 type PairSortKeyFn = Callable[[tuple[int, int]], int]
 
