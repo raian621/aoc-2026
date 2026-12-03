@@ -8,7 +8,6 @@ def read_input() -> list[str]:
 
 
 def part1(grid: list[str], enable_rotation=False):
-  kernel_size = 2
   rows = len(grid)
   cols = len(grid[0])
   min_len = min(rows, cols)
