@@ -10,7 +10,7 @@ https://adventofcode.com/2026
 - [x] [Day 3](https://adventofcode.com/2026/day/3)
   - [Python](python/src/day03.py), [Rust](rust/src/day03.rs)
 - [x] [Day 4](https://adventofcode.com/2026/day/4)
-  - [Python](python/src/day04.py)
+  - [Python](python/src/day04.py), [Rust](rust/src/day04.rs)
 - [ ] [Day 5](https://adventofcode.com/2026/day/5)
 - [ ] [Day 6](https://adventofcode.com/2026/day/6)
 - [ ] [Day 7](https://adventofcode.com/2026/day/7)
