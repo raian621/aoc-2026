@@ -17,14 +17,12 @@ def part1(grid: list[str], enable_rotation=False):
     for row in range(rows - kernel_size + 1):
       for col in range(cols - kernel_size + 1):
         for rotation in range(kernel_size - 1 if enable_rotation else 1):
-          if all(
-            x == "#"
-            for x in [
-              grid[row][col + rotation],
-              grid[row + rotation][col + kernel_size - 1],
-              grid[row + kernel_size - 1][col + kernel_size - 1 - rotation],
-              grid[row + kernel_size - 1 - rotation][col],
-            ]
+          if (
+            grid[row][col + rotation] == "#"
+            and grid[row + rotation][col + kernel_size - 1] == "#"
+            and grid[row + kernel_size - 1][col + kernel_size - 1 - rotation]
+            == "#"
+            and grid[row + kernel_size - 1 - rotation][col] == "#"
           ):
             square_count += 1
 
