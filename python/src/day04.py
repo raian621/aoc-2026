@@ -9,8 +9,7 @@ def read_input():
 
 def window_repeats(code: str, window_size: int) -> bool:
   window = list(code[:window_size])
-  for i in range(1, 1 + len(code) // window_size):
-    offset = window_size * i
+  for offset in range(0, len(code), window_size):
     for j in range(min(window_size, len(code) - offset)):
       if window[j] == "?":
         window[j] = code[j + offset]
