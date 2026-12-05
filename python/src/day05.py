@@ -46,25 +46,24 @@ def part2(transformations: dict[int, Callable[[int], int]]):
 
 
 def get_functor(expression: str) -> Callable[[int], int]:
-  append_match = re.search(r"\[(\d+)\]", expression)
+  append_match = re.search(r"^(\d)$", expression)
   if append_match:
     to_append = append_match.group(1)
     return lambda x: int(to_append) if x == "0" else int(str(x) + to_append)
 
-  binary_match = re.search(r"\[([\/\*])(\d+)\]", expression)
+  binary_match = re.search(r"^([\/\*])(\d)$", expression)
   if binary_match:
     operation = binary_match.group(1)
     operand = int(binary_match.group(2))
     return {"*": lambda x: operand * x, "/": lambda x: x // operand}[operation]
 
-  replace_match = re.search(r"\[(\d+)->(\d+)\]", expression)
+  replace_match = re.search(r"^(\d)->(\d)$", expression)
   if replace_match:
     to_find = replace_match.group(1)
     to_replace = replace_match.group(2)
     return lambda x: int(str(x).replace(to_find, to_replace))
 
-  octal_match = re.search(r"\[oct\]", expression)
-  if octal_match:
+  if expression == "oct":
     return lambda x: int(f"{x:o}")
 
   # bksp operation is the only operation left, so no need to re.match it
@@ -74,7 +73,7 @@ def get_functor(expression: str) -> Callable[[int], int]:
 def read_input() -> dict[int, Callable[[int], int]]:
   global original_expr
   original_expr = stdin.readline().strip().split()
-  return {i: get_functor(expr) for i, expr in enumerate(original_expr)}
+  return {i: get_functor(expr[1:-1]) for i, expr in enumerate(original_expr)}
 
 
 run_solution(read_input, {"1": part1, "2": part2})
