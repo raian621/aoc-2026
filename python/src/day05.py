@@ -44,15 +44,38 @@ def part2(transformations: dict[int, Callable[[int], int]]):
   print(sum(values))
 
 
+def convert_to_octal(n: int) -> int:
+  if n < 8:
+    return n
+  octal = 0
+  power = 1
+  while n > 0:
+    octal += power * (n % 8)
+    power *= 10
+    n //= 8
+  return octal
+
+def replace_digits(n: int, to_find: int, to_replace: int) -> int:
+  if n == 0 and to_find == 0:
+    return to_replace
+  replaced = 0
+  power = 1
+  while n > 0:
+    digit = n % 10
+    replaced += power * (to_replace if digit == to_find else digit)
+    power *= 10
+    n //= 10
+  return replaced
+
 def get_functor(expression: str) -> Callable[[int], int]:
   if expression == "oct":
-    return lambda x: int(f"{x:o}")
+    return convert_to_octal
 
   if expression == "bksp":
-    return lambda x: 0 if 0 <= x <= 9 else int(str(x)[:-1])
+    return lambda x: x // 10
 
   if len(expression) == 1:
-    return lambda x: int(expression) if x == "0" else int(str(x) + expression)
+    return lambda x: x * 10 + int(expression)
 
   if expression[0] in "*/":
     operand = int(expression[1:])
@@ -60,9 +83,9 @@ def get_functor(expression: str) -> Callable[[int], int]:
       expression[0]
     ]
 
-  to_find = expression[0]
-  to_replace = expression[3]
-  return lambda x: int(str(x).replace(to_find, to_replace))
+  to_find = int(expression[0])
+  to_replace = int(expression[3])
+  return lambda x: replace_digits(x, to_find, to_replace)
 
 
 def read_input() -> dict[int, Callable[[int], int]]:
