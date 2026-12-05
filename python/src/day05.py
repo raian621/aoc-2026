@@ -46,28 +46,22 @@ def part2(transformations: dict[int, Callable[[int], int]]):
 
 
 def get_functor(expression: str) -> Callable[[int], int]:
-  append_match = re.search(r"^(\d)$", expression)
-  if append_match:
-    to_append = append_match.group(1)
-    return lambda x: int(to_append) if x == "0" else int(str(x) + to_append)
-
-  binary_match = re.search(r"^([\/\*])(\d)$", expression)
-  if binary_match:
-    operation = binary_match.group(1)
-    operand = int(binary_match.group(2))
-    return {"*": lambda x: operand * x, "/": lambda x: x // operand}[operation]
-
-  replace_match = re.search(r"^(\d)->(\d)$", expression)
-  if replace_match:
-    to_find = replace_match.group(1)
-    to_replace = replace_match.group(2)
-    return lambda x: int(str(x).replace(to_find, to_replace))
-
   if expression == "oct":
     return lambda x: int(f"{x:o}")
 
-  # bksp operation is the only operation left, so no need to re.match it
-  return lambda x: 0 if 0 <= x <= 9 else int(str(x)[:-1])
+  if expression == "bksp":
+    return lambda x: 0 if 0 <= x <= 9 else int(str(x)[:-1])
+
+  if len(expression) == 1:
+    return lambda x: int(expression) if x == "0" else int(str(x) + expression)
+
+  if expression[0] in '*/':
+    operand = int(expression[1:])
+    return {"*": lambda x: operand * x, "/": lambda x: x // operand}[expression[0]]
+
+  to_find = expression[0]
+  to_replace = expression[3]
+  return lambda x: int(str(x).replace(to_find, to_replace))
 
 
 def read_input() -> dict[int, Callable[[int], int]]:
