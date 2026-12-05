@@ -25,11 +25,9 @@ fn both_parts(codes: &[Vec<char>]) {
   println!("Part 1 solution:");
   part1(codes);
   println!("Part 2 solution:");
-  part1(&vec![
-    codes
-      .into_iter()
-      .fold(vec![], |acc, x| [acc.as_slice(), x.as_slice()].concat()),
-  ]);
+  part1(&[codes
+      .iter()
+      .fold(vec![], |acc, x| [acc.as_slice(), x.as_slice()].concat())]);
 }
 
 fn part1(codes: &[Vec<char>]) {

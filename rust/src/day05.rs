@@ -30,7 +30,7 @@ fn main() {
 fn get_functor(expr: &str) -> Box<dyn Fn(i64) -> i64> {
   match expr {
     "bksp" => return Box::new(|x| x / 10),
-    "oct" => return Box::new(|x| convert_to_octal(x)),
+    "oct" => return Box::new(convert_to_octal),
     _ => (),
   };
 
@@ -56,7 +56,7 @@ fn get_functor(expr: &str) -> Box<dyn Fn(i64) -> i64> {
 
 fn convert_to_octal(mut num: i64) -> i64 {
   if num < 8 {
-    return num;
+    num
   } else {
     let mut octal = 0;
     let mut power = 1;
@@ -96,8 +96,7 @@ fn part1(transformations: &[Box<dyn Fn(i64) -> i64>]) {
   let mut values = HashSet::new();
   let mut stack = vec![(0, 0)];
 
-  while !stack.is_empty() {
-    let (value, depth) = stack.pop().unwrap();
+  while let Some((value, depth)) = stack.pop() {
     if depth == 3 {
       values.insert(value);
       continue;
@@ -115,8 +114,7 @@ fn part2(transformations: &[Box<dyn Fn(i64) -> i64>]) {
   let mut stack = vec![0];
   let mut values = HashSet::new();
 
-  while !stack.is_empty() {
-    let value = stack.pop().unwrap();
+  while let Some(value) = stack.pop() {
     values.insert(value);
     transformations.iter().enumerate().for_each(|(i, fnc)| {
       let expr = (value, i);
