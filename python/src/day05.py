@@ -1,10 +1,7 @@
-import re
 from collections.abc import Callable
 from sys import stdin
 
 from utils import run_solution
-
-original_expr = []
 
 
 def cutoff(x, fn):
@@ -40,7 +37,9 @@ def part2(transformations: dict[int, Callable[[int], int]]):
       if (i, value) in seen:
         continue
       seen.add((i, value))
-      stack.append(cutoff(value, fn))
+      new_value = cutoff(value, fn)
+      if new_value != value:
+        stack.append(new_value)
 
   print(sum(values))
 
@@ -55,9 +54,11 @@ def get_functor(expression: str) -> Callable[[int], int]:
   if len(expression) == 1:
     return lambda x: int(expression) if x == "0" else int(str(x) + expression)
 
-  if expression[0] in '*/':
+  if expression[0] in "*/":
     operand = int(expression[1:])
-    return {"*": lambda x: operand * x, "/": lambda x: x // operand}[expression[0]]
+    return {"*": lambda x: operand * x, "/": lambda x: x // operand}[
+      expression[0]
+    ]
 
   to_find = expression[0]
   to_replace = expression[3]
@@ -65,9 +66,10 @@ def get_functor(expression: str) -> Callable[[int], int]:
 
 
 def read_input() -> dict[int, Callable[[int], int]]:
-  global original_expr
-  original_expr = stdin.readline().strip().split()
-  return {i: get_functor(expr[1:-1]) for i, expr in enumerate(original_expr)}
+  return {
+    i: get_functor(expr[1:-1])
+    for i, expr in enumerate(stdin.readline().strip().split())
+  }
 
 
 run_solution(read_input, {"1": part1, "2": part2})
